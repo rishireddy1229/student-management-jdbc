@@ -28,7 +28,7 @@ body {
 /* CARD */
 .card {
   background: #fff;
-  padding: 20px;
+  padding: 25px;   /* ⬅️ increase this */
   border-radius: 12px;
   box-shadow: 0 8px 20px rgba(0,0,0,0.08);
   margin-bottom: 20px;
@@ -37,8 +37,8 @@ body {
 /* FORM GRID */
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;   /* ⬅️ more spacing */
 }
 
 /* INPUTS */
@@ -48,6 +48,7 @@ input {
   border: 1px solid #ddd;
   font-size: 14px;
   width: 100%;
+  box-sizing: border-box;   /* ⬅️ VERY IMPORTANT */
 }
 
 /* BUTTON */
@@ -109,4 +110,10 @@ input {
   padding: 6px 12px;
   border-radius: 8px;
   cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }
