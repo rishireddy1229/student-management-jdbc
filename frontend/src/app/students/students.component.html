@@ -1,0 +1,56 @@
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>🎓 Student Dashboard</h1>
+    <p>Manage student records efficiently</p>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="card form-card">
+
+    <div class="grid">
+      <input placeholder="ID" [(ngModel)]="student.id" [readonly]="isEdit">
+      <input placeholder="Name" [(ngModel)]="student.name">
+      <input placeholder="Roll No" [(ngModel)]="student.rollno">
+      <input placeholder="Phone" [(ngModel)]="student.phone">
+      <input placeholder="Email" [(ngModel)]="student.email">
+      <input placeholder="Branch" [(ngModel)]="student.branch">
+    </div>
+
+    <!-- ADD / UPDATE BUTTON -->
+    <button class="add-btn" (click)="addOrUpdateStudent()">
+      {{ isEdit ? 'Update Student' : 'Add Student' }}
+    </button>
+
+    <!-- CANCEL BUTTON -->
+    <button *ngIf="isEdit" class="cancel-btn" (click)="resetForm()">
+      Cancel
+    </button>
+
+  </div>
+
+  <!-- STUDENTS LIST -->
+  <div class="card">
+
+    <h2>📋 Students</h2>
+
+    <div *ngFor="let s of students" class="student-row">
+
+      <!-- LEFT -->
+      <div class="student-info">
+        <strong>{{s.name}}</strong>
+        <span class="sub">{{s.rollno}}</span>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="actions">
+        <button class="edit-btn" (click)="editStudent(s)">Edit</button>
+        <button class="delete-btn" (click)="deleteStudent(s.id)">Delete</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
