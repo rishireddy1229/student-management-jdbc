@@ -158,7 +158,7 @@ This approach ensures that no sensitive information is shared publicly while kee
 * Dashboard interface for managing students
 * Add, Edit, Update, Delete operations
 * Clean card-based layout
-![alt text](image.png)
+<img width="993" height="826" alt="image" src="https://github.com/user-attachments/assets/02807913-594b-4b5e-818a-6c01a069d970" />
 ---
 
 ## Key Concepts Learned
